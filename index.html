@@ -452,6 +452,28 @@
     }
   }
 
+  .card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .card code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
   .card-subtitle {
     font-size: 13px;
     color: var(--text-secondary);
@@ -917,10 +939,10 @@
 <nav class="nav-fixed">
   <a href="#header">顶部</a>
   <a href="#overview">一览</a>
-  <a href="#congji">賨记</a>
   <a href="#chelae">Chelae</a>
+  <a href="#congji">賨记</a>
   <a href="#yongjie">永劫转职</a>
-  <a href="#works">小作品</a>
+  <a href="#works">开源作品</a>
   <a href="#beyond">代码之外</a>
   <a href="#workflow">AI 工作流</a>
   <a href="#footer">底部</a>
@@ -954,12 +976,64 @@
       <span style="flex: 164; background: var(--divider);"></span>
     </div>
     <div class="ov-grid">
-      <a class="ov-card ov-big" href="#congji"><i style="background: var(--primary-dark);"></i><span class="ov-n">6,357</span><span class="ov-t">长线项目</span><span class="ov-d"><span style="white-space:nowrap">賨记小程序</span> · <span style="white-space:nowrap">Chelae 期货量化</span> · <span style="white-space:nowrap">永劫转职 Steam 游戏</span></span></a>
+      <a class="ov-card ov-big" href="#chelae"><i style="background: var(--primary-dark);"></i><span class="ov-n">6,357</span><span class="ov-t">长线项目</span><span class="ov-d"><span style="white-space:nowrap">Chelae 期货量化</span> · <span style="white-space:nowrap">賨记小程序</span> · <span style="white-space:nowrap">永劫转职 Steam 游戏</span></span></a>
       <div class="ov-card"><i style="background: var(--primary);"></i><span class="ov-n">1,607</span><span class="ov-t">数据分析</span><span class="ov-d">数据分析、报表自动化、预测模型、智能取数工具</span></div>
       <a class="ov-card" href="#works"><i style="background: var(--primary-mid);"></i><span class="ov-n">630</span><span class="ov-t">小作品与创作</span><span class="ov-d">地铁刷卡、启明星、押韵工具、AI 歌词和音乐、AI 视频、世界杯胜平负预测</span></a>
       <div class="ov-card"><i style="background: #7fae74;"></i><span class="ov-n">417</span><span class="ov-t">工具与研究</span><span class="ov-d">协议转发网关、报文解析工具、数据校验算法、安全加固、离线协同绘图</span></div>
       <div class="ov-card"><i style="background: #a9cf9d;"></i><span class="ov-n">221</span><span class="ov-t">文档与多 Agent 协作</span><span class="ov-d">技术方案、结构化文档与演示材料；命名征集实验用 20 个 Agent 并行提案、3 个评委 Agent 两轮盲评</span></div>
     </div>
+  </div>
+</section>
+
+<!-- Chelae -->
+<section id="chelae">
+  <div class="container">
+    <h2 class="section-title">Chelae</h2>
+    <p class="section-subtitle">期货量化交易系统 · <span class="cursive">in Rust</span></p>
+
+    <div class="architecture">
+      <div class="arch-flow">
+        <div class="arch-box">行情</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">信号</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">报单</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">风控</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">告警</div>
+      </div>
+      <div class="arch-branch-line">
+        <div class="arch-box">回测</div>
+        <div class="arch-annotation">历史行情回放，复用信号与风控</div>
+      </div>
+    </div>
+
+    <div class="screenshots screenshots--stacked mb-32">
+      <div class="screenshot screenshot--horizontal">
+        <img src="assets/chelae-log-1.jpg" alt="Chelae 仿真测试日志：CTP 登录与客户端认证" loading="lazy" width="1200" height="720">
+      </div>
+      <div class="screenshot screenshot--horizontal">
+        <img src="assets/chelae-log-2.jpg" alt="Chelae 仿真测试日志：启动与合约初始化" loading="lazy" width="1200" height="760">
+      </div>
+      <p class="shots-caption">上线前在期货公司仿真环境完成测试，用于开通程序化交易权限</p>
+    </div>
+
+    <div class="stats">
+      <span>16.6 万行 Rust</span>
+      <span class="separator">·</span>
+      <span>1,500+ 测试</span>
+      <span class="separator">·</span>
+      <span>2,200+ 提交</span>
+      <span class="separator">·</span>
+      <span>单线程无锁主循环</span>
+      <span class="separator">·</span>
+      <span>4,100+ 份双模型交接件</span>
+    </div>
+
+    <p class="description">
+      接入 CTP，覆盖行情、信号、报单、风控、回测与监控告警；自建 22KB CLAUDE.md 规则库与 PostToolUse 自动编译 Hook。2026 年 4 月起实盘约两个月，目前暂停实盘、迭代策略。Claude Code 编写，Codex 交叉审查。
+    </p>
   </div>
 </section>
 
@@ -1002,46 +1076,6 @@
   </div>
 </section>
 
-<!-- Chelae -->
-<section id="chelae">
-  <div class="container">
-    <h2 class="section-title">Chelae</h2>
-    <p class="section-subtitle">期货量化交易系统 · <span class="cursive">in Rust</span></p>
-
-    <div class="architecture">
-      <div class="arch-flow">
-        <div class="arch-box">行情</div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">信号</div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">报单</div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">风控</div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-box">告警</div>
-      </div>
-      <div class="arch-branch-line">
-        <div class="arch-box">回测</div>
-        <div class="arch-annotation">历史行情回放，复用信号与风控</div>
-      </div>
-    </div>
-
-    <div class="screenshots screenshots--stacked mb-32">
-      <div class="screenshot screenshot--horizontal">
-        <img src="assets/chelae-log-1.jpg" alt="Chelae 仿真测试日志：CTP 登录与客户端认证" loading="lazy" width="1200" height="720">
-      </div>
-      <div class="screenshot screenshot--horizontal">
-        <img src="assets/chelae-log-2.jpg" alt="Chelae 仿真测试日志：启动与合约初始化" loading="lazy" width="1200" height="760">
-      </div>
-      <p class="shots-caption">上线前在期货公司仿真环境完成测试，用于开通程序化交易权限</p>
-    </div>
-
-    <p class="description">
-      接入 CTP，模块包含行情、信号、报单、风控、回测、监控告警。2026 年 4 月起实盘约两个月，目前暂停实盘、迭代策略。Claude Code 编写，Codex 审查。
-    </p>
-  </div>
-</section>
-
 <!-- 永劫转职 -->
 <section id="yongjie">
   <div class="container">
@@ -1076,13 +1110,25 @@
   </div>
 </section>
 
-<!-- 小作品 -->
+<!-- 开源与小作品 -->
 <section id="works">
   <div class="container">
-    <h2 class="section-title">小作品</h2>
-    <p class="section-subtitle"><span class="cursive">side projects</span></p>
+    <h2 class="section-title">开源与小作品</h2>
+    <p class="section-subtitle"><span class="cursive">open source &amp; side projects</span></p>
 
     <div class="cards">
+      <!-- DeepSeek Harness 开源修复 -->
+      <div class="card card--wide">
+        <h3>DeepSeek Harness · Node 版本启动预检修复 <span class="dev-tag">公开 Fork</span></h3>
+        <p class="card-subtitle">TypeScript / Node.js · 开源源码研究与修复</p>
+        <p style="margin-bottom: 0;">体验 <code>@deepseek-ai/dsh</code>（0.1.0-rc.5）时，发现在 Node 20 下安装后启动会抛出无关的 ESM 报错。因上游 CONTRIBUTING 注明早期暂不接受外部 PR，便在公开 Fork 按仓库规范完整实现加载前按 <code>engines.node</code> 的 fail-fast 诊断，补齐单测、e2e、workspace constraints 校验及中英文档（后续官方版本亦补上了该声明）。</p>
+        <div class="card-meta">
+          <span>15 files · +284 / -11</span>
+          <span>单测 + e2e + 约束校验</span>
+          <a href="https://github.com/1vk3y/deepseek-harness/commit/c16baa2599" target="_blank" rel="noopener">查看 commit c16baa2599 →</a>
+        </div>
+      </div>
+
       <!-- 启明星 -->
       <div class="card card--horizontal">
         <img src="assets/qimingxing-1.jpg" alt="启明星小程序截图" loading="lazy" class="card-screenshot" width="739" height="1600">
