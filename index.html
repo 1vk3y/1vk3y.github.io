@@ -476,6 +476,20 @@
     }
   }
 
+  .card--featured {
+    border-color: var(--primary);
+  }
+
+  .card-banner {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--divider);
+    margin: 12px 0 16px;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
   .card code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
@@ -1137,6 +1151,33 @@
     <p class="section-subtitle"><span class="cursive">open source &amp; side projects</span></p>
 
     <div class="cards">
+      <!-- TabbyML/pochi PR #2111 -->
+      <div class="card card--wide card--featured">
+        <h3>TabbyML/pochi · 支持向派生顶层任务发送消息 <span class="dev-tag">Open PR #2111</span></h3>
+        <p class="card-subtitle">TypeScript / VS Code Extension · 开源社区贡献（Closes #2102）</p>
+        <p style="margin-bottom: 0;">将 <code>sendMessage</code> 从后台子 Agent 扩展至通过 <code>newTask({ spawn: "task" })</code> 创建的顶层任务：在 Extension Host 绑定不可变 <code>spawnedBy</code> 归属权（跨 git worktree 与窗口重载生效并防伪造）、支持关闭标签页后台重开、保留输入框未发草稿与转向打断；实机测试中捕获 <code>webview.postMessage</code> 丢失 <code>Error.message</code> 的问题并改为按值返回 <code>{&nbsp;error&nbsp;}</code>，补齐中/英/日/韩 4 语 i18n 与 7 张真实 VS Code 端到端截图。</p>
+        <div class="card-meta">
+          <span>37 files · +1,597 prod / +2,079 test</span>
+          <span>2,954 单测通过</span>
+          <span>7 张实机截图</span>
+          <a href="https://github.com/TabbyML/pochi/pull/2111" target="_blank" rel="noopener">查看 PR #2111 →</a>
+        </div>
+      </div>
+
+      <!-- term-pet -->
+      <div class="card card--wide">
+        <h3>term-pet · 跨 CLI 终端像素伴侣 <span class="dev-tag">开源 · Apache-2.0</span></h3>
+        <p class="card-subtitle">Go / Bubble Tea · AI 编程终端状态外显工具</p>
+        <img src="assets/term-pet.png" alt="term-pet 深浅色终端适配效果：右侧无边框悬浮像素伴侣" loading="lazy" class="card-banner" width="1404" height="456">
+        <p style="margin-bottom: 0;">针对长程 AI Agent 会话（深度思考、多子 Agent 并行、等待工具审批）时难以用余光感知状态的问题，在侧边窄分屏悬浮一只无边框透明背景的 24-bit TrueColor 像素精灵，不改动也不挤占底部 <code>statusLine</code>。通过轻量 Hook 总线适配 <code>agy</code>、<code>Claude Code</code>、<code>Gemini CLI</code>、<code>Codex CLI</code> 与 <code>OpenCode</code> 5 款终端工具。</p>
+        <div class="card-meta">
+          <span>Go + Bubble Tea</span>
+          <span>适配 5 款 AI CLI</span>
+          <span>含完整单测与 CI</span>
+          <a href="https://github.com/1vk3y/term-pet" target="_blank" rel="noopener">查看仓库 1vk3y/term-pet →</a>
+        </div>
+      </div>
+
       <!-- 初名起名（原启明星） -->
       <div class="card card--wide">
         <h3>初名起名 <span class="dev-tag">v2.0 · 暂未上架</span></h3>
