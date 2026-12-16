@@ -37,7 +37,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
@@ -84,9 +84,9 @@
   .header .container {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     column-gap: 14px;
-    row-gap: 2px;
+    row-gap: 4px;
   }
 
   .header h1 {
@@ -99,7 +99,8 @@
 
   .header .contact {
     display: flex;
-    gap: 16px;
+    align-items: center;
+    gap: 14px;
     flex-wrap: wrap;
     order: 2;
     margin-left: auto;
@@ -112,6 +113,39 @@
   }
 
   .header .contact a:hover { opacity: 1; }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 2px;
+    background: rgba(0, 0, 0, 0.14);
+  }
+
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+
+  .lang-switch button:hover {
+    color: #ffffff;
+  }
+
+  .lang-switch button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.94);
+    color: #1f4b25;
+    font-weight: 600;
+  }
 
   .header .container::after {
     content: "";
@@ -141,7 +175,7 @@
     .header h1 { font-size: 32px; }
     .header .tagline { font-size: 15px; order: 2; }
     .header .cursive { font-size: 20px; order: 3; }
-    .header .contact { order: 4; }
+    .header .contact { order: 4; gap: 16px; }
   }
 
   /* Section */
@@ -464,7 +498,7 @@
   /* Workflow */
   .workflow-grid {
     display: grid;
-    grid-template-columns: 150px 36px 150px 36px 150px 36px 150px;
+    grid-template-columns: 158px 34px 158px 34px 158px 34px 158px;
     gap: 0;
     justify-content: center;
     align-items: center;
@@ -475,9 +509,9 @@
     background: var(--card-bg);
     border: 2px solid var(--primary);
     border-radius: 12px;
-    padding: 18px 16px;
+    padding: 18px 12px;
     text-align: center;
-    width: 150px;
+    width: 158px;
   }
 
   .workflow-step .step-title {
@@ -504,7 +538,7 @@
   .loop {
     grid-column: 3 / 8;
     grid-row: 2;
-    margin: 0 75px;
+    margin: 0 79px;
     height: 28px;
     border-left: 2px dashed var(--text-secondary);
     border-bottom: 2px dashed var(--text-secondary);
@@ -584,7 +618,7 @@
     }
   }
 
-  /* Engineering Principles (anchored to hard evidence) */
+  /* Engineering Principles */
   .principles-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -756,24 +790,28 @@
 
 <!-- Fixed Navigation -->
 <nav class="nav-fixed">
-  <a href="#header">顶部</a>
+  <a href="#header" data-i18n="nav.top">顶部</a>
   <a href="#chelae">Chelae</a>
   <a href="#hexmoss">Hexmoss</a>
-  <a href="#yongjie">永劫转职</a>
-  <a href="#works">开源作品</a>
-  <a href="#workflow">AI 工作流</a>
-  <a href="#footer">底部</a>
+  <a href="#yongjie" data-i18n="nav.yongjie">永劫转职</a>
+  <a href="#works" data-i18n="nav.works">开源作品</a>
+  <a href="#workflow" data-i18n="nav.workflow">AI 工作流</a>
+  <a href="#footer" data-i18n="nav.bottom">底部</a>
 </nav>
 
 <!-- Header -->
 <header id="header" class="header">
   <div class="container">
     <h1>1vk3y</h1>
-    <p class="tagline">1 人 × 1 机 × N 个 AI</p>
+    <p class="tagline" data-i18n="header.tagline">1 人 × 1 机 × N 个 AI</p>
     <p class="cursive">I build with agents</p>
     <div class="contact">
       <a href="https://github.com/1vk3y" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:lvk3y@foxmail.com" rel="noopener">邮箱</a>
+      <a href="mailto:lvk3y@foxmail.com" rel="noopener" data-i18n="contact.email">邮箱</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -782,49 +820,49 @@
 <section id="chelae">
   <div class="container">
     <h2 class="section-title">Chelae</h2>
-    <p class="section-subtitle">多市场量化交易引擎（v1→v2）与异步 LLM 因子边车 · <span class="cursive">in Rust &amp; Python</span></p>
+    <p class="section-subtitle" data-i18n-html="chelae.subtitle">多市场量化交易引擎（v1→v2）与异步 LLM 因子边车 · <span class="cursive">in Rust &amp; Python</span></p>
 
     <div class="architecture">
       <div class="arch-flow">
-        <div class="arch-box">行情</div>
+        <div class="arch-box" data-i18n="chelae.arch.feed">行情</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">信号</div>
+        <div class="arch-box" data-i18n="chelae.arch.signal">信号</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">报单</div>
+        <div class="arch-box" data-i18n="chelae.arch.order">报单</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">风控</div>
+        <div class="arch-box" data-i18n="chelae.arch.risk">风控</div>
         <div class="arch-arrow">→</div>
-        <div class="arch-box">告警</div>
+        <div class="arch-box" data-i18n="chelae.arch.alert">告警</div>
       </div>
       <div class="arch-branch-line">
-        <div class="arch-box">回测 &amp; 异步 LLM 因子</div>
-        <div class="arch-annotation">v2 统一回测实盘引擎 · 独立 Gemini Batch 边车零侵入供数</div>
+        <div class="arch-box" data-i18n="chelae.arch.sidecar">回测 &amp; 异步 LLM 因子</div>
+        <div class="arch-annotation" data-i18n="chelae.arch.note">v2 统一回测实盘引擎 · 独立 Gemini Batch 边车零侵入供数</div>
       </div>
     </div>
 
     <div class="screenshots screenshots--stacked mb-24">
       <div class="screenshot screenshot--horizontal">
-        <img src="assets/chelae-log-1.jpg" alt="Chelae 仿真测试日志：CTP 登录与客户端认证" loading="lazy" width="1200" height="720">
+        <img src="assets/chelae-log-1.jpg" alt="Chelae 仿真测试日志：CTP 登录与客户端认证" data-i18n-alt="chelae.alt1" loading="lazy" width="1200" height="720">
       </div>
       <div class="screenshot screenshot--horizontal">
-        <img src="assets/chelae-log-2.jpg" alt="Chelae 仿真测试日志：启动与合约初始化" loading="lazy" width="1200" height="760">
+        <img src="assets/chelae-log-2.jpg" alt="Chelae 仿真测试日志：启动与合约初始化" data-i18n-alt="chelae.alt2" loading="lazy" width="1200" height="760">
       </div>
-      <p class="shots-caption">上线前在期货公司仿真环境完成测试，用于开通程序化交易权限</p>
+      <p class="shots-caption" data-i18n="chelae.caption">上线前在期货公司仿真环境完成测试，用于开通程序化交易权限</p>
     </div>
 
     <div class="stats">
-      <span>v1+v2 共 27.5 万行 Rust</span>
+      <span data-i18n="chelae.stat1">v1+v2 共 27.5 万行 Rust</span>
       <span class="separator">·</span>
-      <span>2,400+ 提交</span>
+      <span data-i18n="chelae.stat2">2,400+ 提交</span>
       <span class="separator">·</span>
-      <span>4,300+ 份双模型交接件</span>
+      <span data-i18n="chelae.stat3">4,300+ 份双模型交接件</span>
       <span class="separator">·</span>
-      <span>8-Crate 统一引擎</span>
+      <span data-i18n="chelae.stat4">8-Crate 统一引擎</span>
       <span class="separator">·</span>
-      <span>Gemini Batch 异步因子边车</span>
+      <span data-i18n="chelae.stat5">Gemini Batch 异步因子边车</span>
     </div>
 
-    <p class="description">
+    <p class="description" data-i18n-html="chelae.desc">
       v1 为单线程 10ms 无锁期货引擎（2026 年 4 月起实盘约两个月，目前暂停实盘迭代策略），自建 22KB <code>CLAUDE.md</code> 与 <code>PostToolUse</code> 自动编译 Hook；现已演进出 8-Crate 多市场 <code>Chelae v2</code> 工作区（让 <code>SimGateway</code> 回测与实盘 CTP/Ticket 网关复用同一套 <code>TradingEngine&lt;S, G&gt;</code>，配 Fail-Closed 风控并经 4–5 轮 Codex 对抗审计），并新增 9.3k 行 Python 的 <code>sidecars/gemini_factors</code> 异步 LLM 因子边车（5 折 Gemini Batch API 两段式幂等状态机 + <code>responseSchema</code> 强校验 + 提交期权威 <code>published_ts</code> 防未来函数时间锚定，GitHub Actions 每日自动跑批）。
     </p>
   </div>
@@ -833,36 +871,36 @@
 <!-- Hexmoss -->
 <section id="hexmoss">
   <div class="container">
-    <h2 class="section-title">Hexmoss <span class="dev-tag">开源 · v0.8.0</span></h2>
-    <p class="section-subtitle">AI 编程终端像素伴侣与创意工坊 · <span class="cursive">Go + Swift (macOS)</span></p>
+    <h2 class="section-title" data-i18n-html="hexmoss.title">Hexmoss <span class="dev-tag">开源 · v0.8.0</span></h2>
+    <p class="section-subtitle" data-i18n-html="hexmoss.subtitle">AI 编程终端像素伴侣与创意工坊 · <span class="cursive">Go + Swift (macOS)</span></p>
 
     <div class="banner-stack">
-      <img src="assets/hexmoss-hero.png" alt="Hexmoss v0.8.0 核心图鉴与零分屏 macOS 终端透明伴侣预览" loading="lazy" class="card-banner" width="1280" height="640">
-      <img src="assets/hexmoss-forge.png" alt="Hexmoss 棱彩签名交易与 Nano Banana 3 透明工坊 3 层防撞脸原创守卫" loading="lazy" class="card-banner" width="1280" height="540">
-      <p class="shots-caption">由早期 CLI 伴侣 term-pet 完整演进：原生 AppKit 零分屏浮层、Nano Banana 3 透明工坊与 3 层 Vision 防撞脸审核</p>
+      <img src="assets/hexmoss-hero.png" alt="Hexmoss v0.8.0 核心图鉴与零分屏 macOS 终端透明伴侣预览" data-i18n-alt="hexmoss.alt1" loading="lazy" class="card-banner" width="1280" height="640">
+      <img src="assets/hexmoss-forge.png" alt="Hexmoss 棱彩签名交易与 Nano Banana 3 透明工坊 3 层防撞脸原创守卫" data-i18n-alt="hexmoss.alt2" loading="lazy" class="card-banner" width="1280" height="540">
+      <p class="shots-caption" data-i18n="hexmoss.caption">由早期 CLI 伴侣 term-pet 完整演进：原生 AppKit 零分屏浮层、Nano Banana 3 透明工坊与 3 层 Vision 防撞脸审核</p>
     </div>
 
     <div class="stats">
-      <span>4 万行 Go + Swift</span>
+      <span data-i18n="hexmoss.stat1">4 万行 Go + Swift</span>
       <span class="separator">·</span>
-      <span>105 个 Go 单测</span>
+      <span data-i18n="hexmoss.stat2">105 个 Go 单测</span>
       <span class="separator">·</span>
-      <span>适配 5 款 AI CLI</span>
+      <span data-i18n="hexmoss.stat3">适配 5 款 AI CLI</span>
       <span class="separator">·</span>
-      <span>3 层 Vision IP 门禁</span>
+      <span data-i18n="hexmoss.stat4">3 层 Vision IP 门禁</span>
       <span class="separator">·</span>
-      <span>5 轮 Codex 安全审计</span>
+      <span data-i18n="hexmoss.stat5">5 轮 Codex 安全审计</span>
       <span class="separator">·</span>
       <span>Homebrew Cask</span>
     </div>
 
-    <p class="description">
+    <p class="description" data-i18n-html="hexmoss.desc">
       面向 <code>agy</code>、<code>Claude Code</code>、<code>Codex CLI</code>、<code>Gemini CLI</code> 与 <code>OpenCode</code> 的零分屏 macOS 原生终端像素伴侣（<code>Hexmoss.app</code> + <code>hexmoss</code> CLI，零录屏权限、文本即地形 5 种栖息地运动、25 种双语图鉴形态）。内置 BYOK 创意工坊（Gemini Nano Banana 3 原生透明底 + 503 自动降级）与 <strong>3 层 IP 原创性验证闭环</strong>（去偏提示词 → 概念发散 → 多模态 Vision 撞脸自审，最多 2 轮自动重绘 + <code>&gt;=72/100</code> 硬拒绝），并实现无服务器 Ed25519 Commit-Reveal 交易码、沙盒化 <code>.hexmossdlc.zip</code> 扩展包与 Apple Developer ID 签名 Universal2 DMG 自动化发版。
     </p>
 
     <div class="section-links">
       <code>brew install --cask 1vk3y/hexmoss/hexmoss-app</code>
-      <a href="https://github.com/1vk3y/hexmoss" target="_blank" rel="noopener">查看仓库 1vk3y/hexmoss →</a>
+      <a href="https://github.com/1vk3y/hexmoss" target="_blank" rel="noopener" data-i18n="hexmoss.repo">查看仓库 1vk3y/hexmoss →</a>
       <a href="https://github.com/1vk3y/hexmoss/releases/tag/v0.8.0" target="_blank" rel="noopener">v0.8.0 Release →</a>
     </div>
   </div>
@@ -871,22 +909,22 @@
 <!-- 永劫转职 -->
 <section id="yongjie">
   <div class="container">
-    <h2 class="section-title">永劫转职 <span class="dev-tag">开发中</span></h2>
-    <p class="section-subtitle">Steam 像素肉鸽</p>
+    <h2 class="section-title" data-i18n-html="yongjie.title">永劫转职 <span class="dev-tag">开发中</span></h2>
+    <p class="section-subtitle" data-i18n="yongjie.subtitle">Steam 像素肉鸽</p>
 
     <div class="screenshots screenshots--game">
       <div class="screenshot">
-        <img src="assets/yongjie-1.jpg" alt="誓约试炼开场" loading="lazy" width="1600" height="900">
+        <img src="assets/yongjie-1.jpg" alt="誓约试炼开场" data-i18n-alt="yongjie.alt1" loading="lazy" width="1600" height="900">
       </div>
       <div class="screenshot">
-        <img src="assets/yongjie-2.jpg" alt="斩击与 Boss 预警" loading="lazy" width="1600" height="900">
+        <img src="assets/yongjie-2.jpg" alt="斩击与 Boss 预警" data-i18n-alt="yongjie.alt2" loading="lazy" width="1600" height="900">
       </div>
       <div class="screenshot">
-        <img src="assets/yongjie-3.jpg" alt="守门者近景" loading="lazy" width="1600" height="900">
+        <img src="assets/yongjie-3.jpg" alt="守门者近景" data-i18n-alt="yongjie.alt3" loading="lazy" width="1600" height="900">
       </div>
     </div>
 
-    <p class="description">
+    <p class="description" data-i18n="yongjie.desc">
       融合多种游戏元素的另类像素肉鸽。我一个人带着 AI 做：Claude Code 统筹、分派任务，4 个 Codex 会话分别负责美术、代码、测试和审计。尚未上架 Steam。
     </p>
 
@@ -895,7 +933,7 @@
       <span class="separator">·</span>
       <span>C#</span>
       <span class="separator">·</span>
-      <span>2,923 次提交</span>
+      <span data-i18n="yongjie.commits">2,923 次提交</span>
       <span class="separator">·</span>
       <span>Aseprite</span>
       <span class="separator">·</span>
@@ -907,44 +945,44 @@
 <!-- 开源与小作品 -->
 <section id="works">
   <div class="container">
-    <h2 class="section-title">开源与小作品</h2>
+    <h2 class="section-title" data-i18n="works.title">开源与小作品</h2>
     <p class="section-subtitle"><span class="cursive">open source &amp; side projects</span></p>
 
     <div class="cards">
       <!-- TabbyML/pochi PR #2111 -->
       <div class="card card--wide card--featured">
-        <h3>TabbyML/pochi · 支持向派生顶层任务发送消息 <span class="dev-tag">Open PR #2111</span></h3>
-        <p class="card-subtitle">TypeScript / VS Code Extension · 开源社区贡献（Closes #2102）</p>
-        <p>将 <code>sendMessage</code> 从后台子 Agent 扩展至通过 <code>newTask({ spawn: "task" })</code> 创建的顶层任务：在 Extension Host 绑定不可变 <code>spawnedBy</code> 归属权（跨 git worktree 与窗口重载生效并防伪造）、支持关闭标签页后台重开、保留输入框未发草稿、转向打断与模型恢复加固；实机测试中捕获 <code>webview.postMessage</code> 丢失 <code>Error.message</code> 的问题并改为按值返回 <code>{&nbsp;error&nbsp;}</code>，补齐中/英/日/韩 4 语 i18n 与 7 张真实 VS Code 端到端截图。</p>
+        <h3 data-i18n-html="pochi.title">TabbyML/pochi · 支持向派生顶层任务发送消息 <span class="dev-tag">Open PR #2111</span></h3>
+        <p class="card-subtitle" data-i18n="pochi.subtitle">TypeScript / VS Code Extension · 开源社区贡献（Closes #2102）</p>
+        <p data-i18n-html="pochi.desc">将 <code>sendMessage</code> 从后台子 Agent 扩展至通过 <code>newTask({ spawn: "task" })</code> 创建的顶层任务：在 Extension Host 绑定不可变 <code>spawnedBy</code> 归属权（跨 git worktree 与窗口重载生效并防伪造）、支持关闭标签页后台重开、保留输入框未发草稿、转向打断与模型恢复加固；实机测试中捕获 <code>webview.postMessage</code> 丢失 <code>Error.message</code> 的问题并改为按值返回 <code>{&nbsp;error&nbsp;}</code>，补齐中/英/日/韩 4 语 i18n 与 7 张真实 VS Code 端到端截图。</p>
         <div class="card-meta">
           <span>46 files · +1,909 prod / +2,451 test</span>
-          <span>2,962 单测通过</span>
-          <span>7 张实机截图</span>
-          <a href="https://github.com/TabbyML/pochi/pull/2111" target="_blank" rel="noopener">查看 PR #2111 →</a>
+          <span data-i18n="pochi.tests">2,962 单测通过</span>
+          <span data-i18n="pochi.shots">7 张实机截图</span>
+          <a href="https://github.com/TabbyML/pochi/pull/2111" target="_blank" rel="noopener" data-i18n="pochi.link">查看 PR #2111 →</a>
         </div>
       </div>
 
-      <!-- 賨记（去二维码、降级为精简短卡） -->
+      <!-- 賨记 -->
       <div class="card">
-        <h3>賨记 <span class="dev-tag">实运行近一年</span></h3>
-        <p class="card-subtitle">微信小程序 · 私有项目（主要用 Codex 开发）</p>
-        <p>给朋友小圈子长期使用的活动协作工具：覆盖轮值排班、签到、投票与年会抽奖，从零搭建并稳定维护近一年。</p>
+        <h3 data-i18n-html="congji.title">賨记 <span class="dev-tag">实运行近一年</span></h3>
+        <p class="card-subtitle" data-i18n="congji.subtitle">微信小程序 · 私有项目（主要用 Codex 开发）</p>
+        <p data-i18n="congji.desc">给朋友小圈子长期使用的活动协作工具：覆盖轮值排班、签到、投票与年会抽奖，从零搭建并稳定维护近一年。</p>
         <div class="card-meta">
-          <span>33 个云函数</span>
-          <span>约 4 万行</span>
-          <span>108 次提交</span>
+          <span data-i18n="congji.m1">33 个云函数</span>
+          <span data-i18n="congji.m2">约 4 万行</span>
+          <span data-i18n="congji.m3">108 次提交</span>
         </div>
       </div>
 
-      <!-- 初名起名（无大图短卡） -->
+      <!-- 初名起名 -->
       <div class="card">
-        <h3>初名起名 <span class="dev-tag">v2.0.2 · 备案审核中</span></h3>
-        <p class="card-subtitle">微信小程序 · 私有项目</p>
-        <p>给新生儿起一个能写下来的汉字名：限定 8,105 个《通用规范汉字表》内用字，附拼音、《说文解字》字义与经典出处；<code>v2.0.2</code> 为默认纯免费模式全量展示 15 条，支持左右滑卡、诗经叠字小名与历史记录。</p>
+        <h3 data-i18n-html="chuming.title">初名起名 <span class="dev-tag">v2.0.2 · 备案审核中</span></h3>
+        <p class="card-subtitle" data-i18n="chuming.subtitle">微信小程序 · 私有项目</p>
+        <p data-i18n-html="chuming.desc">给新生儿起一个能写下来的汉字名：限定 8,105 个《通用规范汉字表》内用字，附拼音、《说文解字》字义与经典出处；<code>v2.0.2</code> 为默认纯免费模式全量展示 15 条，支持左右滑卡、诗经叠字小名与历史记录。</p>
         <div class="card-meta">
-          <span>7 个页面</span>
-          <span>8,105 规范汉字核对</span>
-          <span>12 组自动化测试</span>
+          <span data-i18n="chuming.m1">7 个页面</span>
+          <span data-i18n="chuming.m2">8,105 规范汉字核对</span>
+          <span data-i18n="chuming.m3">12 组自动化测试</span>
         </div>
       </div>
     </div>
@@ -954,46 +992,46 @@
 <!-- 我怎么用 AI 写代码 -->
 <section id="workflow">
   <div class="container">
-    <h2 class="section-title">我怎么用 AI 写代码</h2>
+    <h2 class="section-title" data-i18n="workflow.title">我怎么用 AI 写代码</h2>
     <p class="section-subtitle"><span class="cursive">how I work · anchored in production artifacts</span></p>
 
     <div class="workflow-grid">
       <div class="workflow-step">
-        <div class="step-title">我</div>
-        <div class="step-desc">规格与边界拆解</div>
+        <div class="step-title" data-i18n="wf.s1.t">我</div>
+        <div class="step-desc" data-i18n="wf.s1.d">规格与边界拆解</div>
       </div>
       <div class="workflow-arrow"><span class="arrow-h">→</span><span class="arrow-v">↓</span></div>
       <div class="workflow-step">
         <div class="step-title">Claude Code</div>
-        <div class="step-desc">主线实现</div>
+        <div class="step-desc" data-i18n="wf.s2.d">主线实现</div>
       </div>
       <div class="workflow-arrow"><span class="arrow-h">→</span><span class="arrow-v">↓</span></div>
       <div class="workflow-step">
         <div class="step-title">Codex</div>
-        <div class="step-desc">对抗审计</div>
+        <div class="step-desc" data-i18n="wf.s3.d">对抗审计</div>
       </div>
       <div class="workflow-arrow"><span class="arrow-h">→</span><span class="arrow-v">↓</span></div>
       <div class="workflow-step">
-        <div class="step-title">分级验收</div>
-        <div class="step-desc">高风险人工把关</div>
+        <div class="step-title" data-i18n="wf.s4.t">分级验收</div>
+        <div class="step-desc" data-i18n="wf.s4.d">高风险人工把关</div>
       </div>
       <div class="loop">
-        <span class="loop-text">门禁不通过即打回重写</span>
+        <span class="loop-text" data-i18n="wf.loop">门禁不通过即打回重写</span>
       </div>
     </div>
 
     <div class="principles-grid">
       <div class="principle-card">
-        <h3>规格驱动与跨模型隔离</h3>
-        <p>复杂工程先定接口边界、状态机与写-审契约，再分派给不同 Agent。Chelae 累计沉淀 <strong>4,300+ 份</strong> Claude↔Codex 交接件与 22KB 工程规范；永劫转职以 <strong>1 统筹 + 4 分工</strong> 协作推进 <strong>2,923 次提交</strong>。</p>
+        <h3 data-i18n="wf.p1.t">规格驱动与跨模型隔离</h3>
+        <p data-i18n-html="wf.p1.d">复杂工程先定接口边界、状态机与写-审契约，再分派给不同 Agent。Chelae 累计沉淀 <strong>4,300+ 份</strong> Claude↔Codex 交接件与 22KB 工程规范；永劫转职以 <strong>1 统筹 + 4 分工</strong> 协作推进 <strong>2,923 次提交</strong>。</p>
       </div>
       <div class="principle-card">
-        <h3>对抗式审计与硬门禁</h3>
-        <p>不信单模型自检。Chelae v2 与 Hexmoss 均执行 <strong>4–5 轮 Codex 安全与对抗审计</strong>；Hexmoss 创意工坊上线 <strong>3 层 Vision 防撞脸守卫</strong>（≥72/100 硬拒）；pochi#2111 跑通 <strong>2,962 单测</strong>与 7 项实机端到端验证。</p>
+        <h3 data-i18n="wf.p2.t">对抗式审计与硬门禁</h3>
+        <p data-i18n-html="wf.p2.d">不信单模型自检。Chelae v2 与 Hexmoss 均执行 <strong>4–5 轮 Codex 安全与对抗审计</strong>；Hexmoss 创意工坊上线 <strong>3 层 Vision 防撞脸守卫</strong>（≥72/100 硬拒）；pochi#2111 跑通 <strong>2,962 单测</strong>与 7 项实机端到端验证。</p>
       </div>
       <div class="principle-card">
-        <h3>按风险分级验收</h3>
-        <p>涉及<strong>实盘资金风控</strong>、<strong>Ed25519 签名与沙盒安全</strong>以及<strong>隐私边界</strong>的改动强制人工逐行核验；可回滚的交互与回归先跑自动化单测与多屏宽检查，实机复现异常（如 webview 序列化丢错）即打回根治。</p>
+        <h3 data-i18n="wf.p3.t">按风险分级验收</h3>
+        <p data-i18n-html="wf.p3.d">涉及<strong>实盘资金风控</strong>、<strong>Ed25519 签名与沙盒安全</strong>以及<strong>隐私边界</strong>的改动强制人工逐行核验；可回滚的交互与回归先跑自动化单测与多屏宽检查，实机复现异常（如 webview 序列化丢错）即打回根治。</p>
       </div>
     </div>
   </div>
@@ -1005,12 +1043,221 @@
     <p class="cursive">Built with coding agents</p>
     <div class="contact">
       <a href="https://github.com/1vk3y" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:lvk3y@foxmail.com" rel="noopener">邮箱</a>
+      <a href="mailto:lvk3y@foxmail.com" rel="noopener" data-i18n="contact.email">邮箱</a>
     </div>
   </div>
 </footer>
 
 <script>
+// Bilingual i18n (Chinese / English)
+const I18N = {
+  zh: {
+    _lang: 'zh-CN',
+    _title: '1vk3y · 作品集',
+    'nav.top': '顶部',
+    'nav.yongjie': '永劫转职',
+    'nav.works': '开源作品',
+    'nav.workflow': 'AI 工作流',
+    'nav.bottom': '底部',
+    'header.tagline': '1 人 × 1 机 × N 个 AI',
+    'contact.email': '邮箱',
+    'chelae.subtitle': '多市场量化交易引擎（v1→v2）与异步 LLM 因子边车 · <span class="cursive">in Rust &amp; Python</span>',
+    'chelae.arch.feed': '行情',
+    'chelae.arch.signal': '信号',
+    'chelae.arch.order': '报单',
+    'chelae.arch.risk': '风控',
+    'chelae.arch.alert': '告警',
+    'chelae.arch.sidecar': '回测 & 异步 LLM 因子',
+    'chelae.arch.note': 'v2 统一回测实盘引擎 · 独立 Gemini Batch 边车零侵入供数',
+    'chelae.alt1': 'Chelae 仿真测试日志：CTP 登录与客户端认证',
+    'chelae.alt2': 'Chelae 仿真测试日志：启动与合约初始化',
+    'chelae.caption': '上线前在期货公司仿真环境完成测试，用于开通程序化交易权限',
+    'chelae.stat1': 'v1+v2 共 27.5 万行 Rust',
+    'chelae.stat2': '2,400+ 提交',
+    'chelae.stat3': '4,300+ 份双模型交接件',
+    'chelae.stat4': '8-Crate 统一引擎',
+    'chelae.stat5': 'Gemini Batch 异步因子边车',
+    'chelae.desc': 'v1 为单线程 10ms 无锁期货引擎（2026 年 4 月起实盘约两个月，目前暂停实盘迭代策略），自建 22KB <code>CLAUDE.md</code> 与 <code>PostToolUse</code> 自动编译 Hook；现已演进出 8-Crate 多市场 <code>Chelae v2</code> 工作区（让 <code>SimGateway</code> 回测与实盘 CTP/Ticket 网关复用同一套 <code>TradingEngine&lt;S, G&gt;</code>，配 Fail-Closed 风控并经 4–5 轮 Codex 对抗审计），并新增 9.3k 行 Python 的 <code>sidecars/gemini_factors</code> 异步 LLM 因子边车（5 折 Gemini Batch API 两段式幂等状态机 + <code>responseSchema</code> 强校验 + 提交期权威 <code>published_ts</code> 防未来函数时间锚定，GitHub Actions 每日自动跑批）。',
+    'hexmoss.title': 'Hexmoss <span class="dev-tag">开源 · v0.8.0</span>',
+    'hexmoss.subtitle': 'AI 编程终端像素伴侣与创意工坊 · <span class="cursive">Go + Swift (macOS)</span>',
+    'hexmoss.alt1': 'Hexmoss v0.8.0 核心图鉴与零分屏 macOS 终端透明伴侣预览',
+    'hexmoss.alt2': 'Hexmoss 棱彩签名交易与 Nano Banana 3 透明工坊 3 层防撞脸原创守卫',
+    'hexmoss.caption': '由早期 CLI 伴侣 term-pet 完整演进：原生 AppKit 零分屏浮层、Nano Banana 3 透明工坊与 3 层 Vision 防撞脸审核',
+    'hexmoss.stat1': '4 万行 Go + Swift',
+    'hexmoss.stat2': '105 个 Go 单测',
+    'hexmoss.stat3': '适配 5 款 AI CLI',
+    'hexmoss.stat4': '3 层 Vision IP 门禁',
+    'hexmoss.stat5': '5 轮 Codex 安全审计',
+    'hexmoss.desc': '面向 <code>agy</code>、<code>Claude Code</code>、<code>Codex CLI</code>、<code>Gemini CLI</code> 与 <code>OpenCode</code> 的零分屏 macOS 原生终端像素伴侣（<code>Hexmoss.app</code> + <code>hexmoss</code> CLI，零录屏权限、文本即地形 5 种栖息地运动、25 种双语图鉴形态）。内置 BYOK 创意工坊（Gemini Nano Banana 3 原生透明底 + 503 自动降级）与 <strong>3 层 IP 原创性验证闭环</strong>（去偏提示词 → 概念发散 → 多模态 Vision 撞脸自审，最多 2 轮自动重绘 + <code>&gt;=72/100</code> 硬拒绝），并实现无服务器 Ed25519 Commit-Reveal 交易码、沙盒化 <code>.hexmossdlc.zip</code> 扩展包与 Apple Developer ID 签名 Universal2 DMG 自动化发版。',
+    'hexmoss.repo': '查看仓库 1vk3y/hexmoss →',
+    'yongjie.title': '永劫转职 <span class="dev-tag">开发中</span>',
+    'yongjie.subtitle': 'Steam 像素肉鸽',
+    'yongjie.alt1': '誓约试炼开场',
+    'yongjie.alt2': '斩击与 Boss 预警',
+    'yongjie.alt3': '守门者近景',
+    'yongjie.desc': '融合多种游戏元素的另类像素肉鸽。我一个人带着 AI 做：Claude Code 统筹、分派任务，4 个 Codex 会话分别负责美术、代码、测试和审计。尚未上架 Steam。',
+    'yongjie.commits': '2,923 次提交',
+    'works.title': '开源与小作品',
+    'pochi.title': 'TabbyML/pochi · 支持向派生顶层任务发送消息 <span class="dev-tag">Open PR #2111</span>',
+    'pochi.subtitle': 'TypeScript / VS Code Extension · 开源社区贡献（Closes #2102）',
+    'pochi.desc': '将 <code>sendMessage</code> 从后台子 Agent 扩展至通过 <code>newTask({ spawn: "task" })</code> 创建的顶层任务：在 Extension Host 绑定不可变 <code>spawnedBy</code> 归属权（跨 git worktree 与窗口重载生效并防伪造）、支持关闭标签页后台重开、保留输入框未发草稿、转向打断与模型恢复加固；实机测试中捕获 <code>webview.postMessage</code> 丢失 <code>Error.message</code> 的问题并改为按值返回 <code>{&nbsp;error&nbsp;}</code>，补齐中/英/日/韩 4 语 i18n 与 7 张真实 VS Code 端到端截图。',
+    'pochi.tests': '2,962 单测通过',
+    'pochi.shots': '7 张实机截图',
+    'pochi.link': '查看 PR #2111 →',
+    'congji.title': '賨记 <span class="dev-tag">实运行近一年</span>',
+    'congji.subtitle': '微信小程序 · 私有项目（主要用 Codex 开发）',
+    'congji.desc': '给朋友小圈子长期使用的活动协作工具：覆盖轮值排班、签到、投票与年会抽奖，从零搭建并稳定维护近一年。',
+    'congji.m1': '33 个云函数',
+    'congji.m2': '约 4 万行',
+    'congji.m3': '108 次提交',
+    'chuming.title': '初名起名 <span class="dev-tag">v2.0.2 · 备案审核中</span>',
+    'chuming.subtitle': '微信小程序 · 私有项目',
+    'chuming.desc': '给新生儿起一个能写下来的汉字名：限定 8,105 个《通用规范汉字表》内用字，附拼音、《说文解字》字义与经典出处；<code>v2.0.2</code> 为默认纯免费模式全量展示 15 条，支持左右滑卡、诗经叠字小名与历史记录。',
+    'chuming.m1': '7 个页面',
+    'chuming.m2': '8,105 规范汉字核对',
+    'chuming.m3': '12 组自动化测试',
+    'workflow.title': '我怎么用 AI 写代码',
+    'wf.s1.t': '我',
+    'wf.s1.d': '规格与边界拆解',
+    'wf.s2.d': '主线实现',
+    'wf.s3.d': '对抗审计',
+    'wf.s4.t': '分级验收',
+    'wf.s4.d': '高风险人工把关',
+    'wf.loop': '门禁不通过即打回重写',
+    'wf.p1.t': '规格驱动与跨模型隔离',
+    'wf.p1.d': '复杂工程先定接口边界、状态机与写-审契约，再分派给不同 Agent。Chelae 累计沉淀 <strong>4,300+ 份</strong> Claude↔Codex 交接件与 22KB 工程规范；永劫转职以 <strong>1 统筹 + 4 分工</strong> 协作推进 <strong>2,923 次提交</strong>。',
+    'wf.p2.t': '对抗式审计与硬门禁',
+    'wf.p2.d': '不信单模型自检。Chelae v2 与 Hexmoss 均执行 <strong>4–5 轮 Codex 安全与对抗审计</strong>；Hexmoss 创意工坊上线 <strong>3 层 Vision 防撞脸守卫</strong>（≥72/100 硬拒）；pochi#2111 跑通 <strong>2,962 单测</strong>与 7 项实机端到端验证。',
+    'wf.p3.t': '按风险分级验收',
+    'wf.p3.d': '涉及<strong>实盘资金风控</strong>、<strong>Ed25519 签名与沙盒安全</strong>以及<strong>隐私边界</strong>的改动强制人工逐行核验；可回滚的交互与回归先跑自动化单测与多屏宽检查，实机复现异常（如 webview 序列化丢错）即打回根治。'
+  },
+  en: {
+    _lang: 'en',
+    _title: '1vk3y · Portfolio',
+    'nav.top': 'Top',
+    'nav.yongjie': 'Yongjie',
+    'nav.works': 'Projects',
+    'nav.workflow': 'Workflow',
+    'nav.bottom': 'Bottom',
+    'header.tagline': '1 Person × 1 Machine × N Agents',
+    'contact.email': 'Email',
+    'chelae.subtitle': 'Multi-Market Quant Engine (v1→v2) &amp; Async LLM Factor Sidecar · <span class="cursive">in Rust &amp; Python</span>',
+    'chelae.arch.feed': 'Market Feed',
+    'chelae.arch.signal': 'Signal',
+    'chelae.arch.order': 'Order',
+    'chelae.arch.risk': 'Risk Guard',
+    'chelae.arch.alert': 'Alert',
+    'chelae.arch.sidecar': 'Backtest & Async LLM Factors',
+    'chelae.arch.note': 'Unified v2 backtest/live engine · non-intrusive Gemini Batch sidecar',
+    'chelae.alt1': 'Chelae simulation logs: CTP login and client authentication',
+    'chelae.alt2': 'Chelae simulation logs: startup and instrument initialization',
+    'chelae.caption': 'Verified in broker simulation environment prior to live programmatic trading approval',
+    'chelae.stat1': '275k LOC Rust (v1+v2)',
+    'chelae.stat2': '2,400+ Commits',
+    'chelae.stat3': '4,300+ Dual-Model Handoffs',
+    'chelae.stat4': '8-Crate Unified Engine',
+    'chelae.stat5': 'Gemini Batch Factor Sidecar',
+    'chelae.desc': 'v1 is a single-threaded 10ms lock-free Rust futures engine (live-tested ~2 months from Apr 2026; currently paused for strategy iteration), governed by a 22KB <code>CLAUDE.md</code> and <code>PostToolUse</code> auto-compile hooks. Now refactored into an 8-crate multi-market <code>Chelae v2</code> workspace unifying <code>SimGateway</code> backtests and live CTP/Ticket gateways under one <code>TradingEngine&lt;S, G&gt;</code> with fail-closed risk guards and 4–5 rounds of Codex adversarial audits, plus a 9.3k-LOC Python <code>sidecars/gemini_factors</code> pipeline (50%-cost Gemini Batch API two-stage idempotent state machine, strict <code>responseSchema</code> validation, and submit-time <code>published_ts</code> pinning against lookahead leakage, running daily via GitHub Actions).',
+    'hexmoss.title': 'Hexmoss <span class="dev-tag">Open Source · v0.8.0</span>',
+    'hexmoss.subtitle': 'Cross-CLI macOS Terminal Pixel Companion &amp; Sprite Forge · <span class="cursive">Go + Swift (macOS)</span>',
+    'hexmoss.alt1': 'Hexmoss v0.8.0 creature compendium and split-free transparent macOS terminal overlay',
+    'hexmoss.alt2': 'Hexmoss Ed25519 signed trades and Nano Banana 3 transparent sprite forge with 3-layer Vision IP guard',
+    'hexmoss.caption': 'Evolved from CLI companion term-pet: native AppKit split-free overlay, Nano Banana 3 transparent forge & 3-layer Vision IP guard',
+    'hexmoss.stat1': '~40k LOC Go + Swift',
+    'hexmoss.stat2': '105 Go Tests',
+    'hexmoss.stat3': '5 Coding CLIs',
+    'hexmoss.stat4': '3-Layer Vision IP Guard',
+    'hexmoss.stat5': '5 Codex Security Audits',
+    'hexmoss.desc': 'A split-free native macOS terminal pixel companion (<code>Hexmoss.app</code> + <code>hexmoss</code> CLI) for <code>agy</code>, <code>Claude Code</code>, <code>Codex CLI</code>, <code>Gemini CLI</code>, and <code>OpenCode</code>—zero screen-recording permission, text-as-terrain traversal across 5 habitats, and 25 bilingual compendium forms. Ships a BYOK sprite forge (Gemini Nano Banana 3 native alpha + 503 fallback) backed by a <strong>3-layer Vision IP-guard loop</strong> (de-bias prompt → concept divergence → multimodal similarity self-audit, up to 2× auto-redesign and hard reject at <code>&gt;=72/100</code>), serverless Ed25519 Commit-Reveal trade codes, sandboxed <code>.hexmossdlc.zip</code> packs, and Developer ID–signed Universal2 DMG releases.',
+    'hexmoss.repo': 'Repo 1vk3y/hexmoss →',
+    'yongjie.title': 'Yongjie Zhuanzhi <span class="dev-tag">In Dev</span>',
+    'yongjie.subtitle': 'Steam Pixel Roguelite',
+    'yongjie.alt1': 'Oath Trial opening scene',
+    'yongjie.alt2': 'Slash combat and boss telegraph',
+    'yongjie.alt3': 'Gatekeeper close-up',
+    'yongjie.desc': 'An unconventional pixel-art roguelite built solo with coding agents: Claude Code orchestrates and dispatches tasks while 4 dedicated Codex sessions handle art, gameplay code, testing, and audits. Not yet released on Steam.',
+    'yongjie.commits': '2,923 Commits',
+    'works.title': 'Open Source & Side Projects',
+    'pochi.title': 'TabbyML/pochi · Send Messages to Spawned Top-Level Tasks <span class="dev-tag">Open PR #2111</span>',
+    'pochi.subtitle': 'TypeScript / VS Code Extension · Open-Source Contribution (Closes #2102)',
+    'pochi.desc': 'Extended <code>sendMessage</code> beyond background subagents to top-level tasks spawned via <code>newTask({ spawn: "task" })</code>: Extension Host–bound immutable <code>spawnedBy</code> ownership (persisting across git worktrees and reloads, resistant to spoofing), closed-tab background reopen, unsent composer draft preservation, steering interrupts, and model-recovery hardening. Caught <code>webview.postMessage</code> dropping <code>Error.message</code> during live testing and switched RPC to return <code>{&nbsp;error&nbsp;}</code> by value; includes 4-language i18n (zh/en/ja/ko) and 7 live VS Code screenshots.',
+    'pochi.tests': '2,962 Tests Passing',
+    'pochi.shots': '7 Live Screenshots',
+    'pochi.link': 'View PR #2111 →',
+    'congji.title': 'Congji <span class="dev-tag">Live ~1 yr</span>',
+    'congji.subtitle': 'WeChat Mini-Program · Private (built mainly with Codex)',
+    'congji.desc': 'Group event utility built for a circle of friends: rotation scheduling, check-ins, polls, and annual-party raffles—built from scratch and maintained live for nearly a year.',
+    'congji.m1': '33 Cloud Functions',
+    'congji.m2': '~40k LOC',
+    'congji.m3': '108 Commits',
+    'chuming.title': 'Chuming Naming <span class="dev-tag">v2.0.2 · Filing Pending</span>',
+    'chuming.subtitle': 'WeChat Mini-Program · Private',
+    'chuming.desc': 'Chinese baby-naming mini-program restricted strictly to the 8,105 official General Standard Chinese Characters, with pinyin, Shuowen Jiezi etymology, and classical citations; <code>v2.0.2</code> defaults to pure-free mode displaying all 15 results with swipe cards, Shijing nicknames, and history.',
+    'chuming.m1': '7 Pages',
+    'chuming.m2': '8,105 Standard-Char Check',
+    'chuming.m3': '12 Automated Tests',
+    'workflow.title': 'How I Build with AI',
+    'wf.s1.t': 'Me',
+    'wf.s1.d': 'Specs & Boundaries',
+    'wf.s2.d': 'Implementation',
+    'wf.s3.d': 'Adversarial Audit',
+    'wf.s4.t': 'Tiered Sign-Off',
+    'wf.s4.d': 'Human on High Risk',
+    'wf.loop': 'Reject & rework on gate failure',
+    'wf.p1.t': 'Spec-Driven & Cross-Model Isolation',
+    'wf.p1.d': 'Lock down interface contracts, state machines, and writer–reviewer boundaries before dispatching agents. Chelae accumulated <strong>4,300+</strong> Claude↔Codex handoffs with a 22KB engineering spec; Yongjie Zhuanzhi runs <strong>1 orchestrator + 4 specialists</strong> across <strong>2,923 commits</strong>.',
+    'wf.p2.t': 'Adversarial Audits & Hard Gates',
+    'wf.p2.d': 'Never trust single-model self-review. Both Chelae v2 and Hexmoss underwent <strong>4–5 rounds of Codex security &amp; adversarial audits</strong>; Hexmoss enforces a <strong>3-layer Vision IP guard</strong> (hard reject ≥72/100); pochi#2111 runs <strong>2,962 tests</strong> plus 7 live VS Code verifications.',
+    'wf.p3.t': 'Risk-Tiered Verification',
+    'wf.p3.d': 'Changes touching <strong>live trading risk</strong>, <strong>Ed25519 signing &amp; sandbox security</strong>, or <strong>privacy boundaries</strong> require line-by-line human verification. Reversible UI and regressions clear automated tests and multi-viewport checks first—live failures (like webview error serialization loss) get kicked back to root-cause fix.'
+  }
+};
+
+function detectInitialLang() {
+  const param = new URLSearchParams(window.location.search).get('lang');
+  if (param === 'en' || param === 'zh') return param;
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'zh') return saved;
+  } catch {}
+  return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+}
+
+function applyLang(lang, persist) {
+  const dict = I18N[lang] || I18N.zh;
+  document.documentElement.lang = dict._lang;
+  document.title = dict._title;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = dict[el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = dict[el.dataset.i18nHtml];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const v = dict[el.dataset.i18nAlt];
+    if (v !== undefined) el.alt = v;
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.setLang === lang ? 'true' : 'false');
+  });
+  if (persist) {
+    try { localStorage.setItem('lang', lang); } catch {}
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.toString());
+    }
+  }
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.setLang, true));
+});
+applyLang(detectInitialLang(), false);
+
+// Fixed navigation scroll spy & smooth jump
 const nav = document.querySelector('.nav-fixed');
 const navLinks = [...nav.querySelectorAll('a')];
 const navTargets = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1)));
